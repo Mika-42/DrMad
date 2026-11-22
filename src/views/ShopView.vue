@@ -1,6 +1,15 @@
 <script setup>
+import { computed } from 'vue'
 import NavBar from '../components/NavBar.vue'
-const links = [{ label: 'Login', to: '/shop/login' }]
+import { useShopStore } from '../stores/shop.js'
+
+const shop = useShopStore()
+const links = computed(() => shop.shopUser ? [
+  { label: 'Acheter', to: '/shop/buy' },
+  { label: 'Payer', to: '/shop/pay' },
+  { label: 'Mes commandes', to: '/shop/orders' },
+  { label: 'Logout', to: '/shop/logout' },
+] : [{ label: 'Login', to: '/shop/login' }])
 </script>
 
 <template>

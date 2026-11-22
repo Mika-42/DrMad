@@ -1,37 +1,22 @@
-# Audit des données officielles — fiche Trello 1
+# Données officielles et données de démonstration
 
-Le dépôt au commit de départ `3e312b30384b9c72702a9db506a9be355e454b84` ne contient qu'un README. Aucun TP1, `src`, `data.js`, archive ou jeu de données réel n'est présent dans les sept pièces de cours (six PDF et une vidéo).
-
-## Ressource officielle retrouvée et blocage
-
-L'annotation du PDF « TP n°2 : DrMad's first steps — solution », page 2, donne le lien authentique :
+Le commit de départ `3e312b3` contient uniquement un README. Les six PDF et la vidéo ne livrent aucun fichier `data.js`. L’archive `src` liée depuis la page 2 de « TP n°2 — solution » répond HTTP 403 depuis l’environnement de travail.
 
 <https://cours-info.iut-bm.univ-fcomte.fr/upload/supports/S3/Vuejs/TP/tp2/vuejs-tp2-solus.tgz>
 
-Le sujet annonce une archive contenant uniquement `src`. Les tentatives HTTPS, avec le proxy existant et la vérification TLS conservée, reçoivent HTTP 403 ; le diagnostic montre un tunnel CONNECT refusé par le proxy. La page officielle est également refusée. Cela ne prouve pas l'absence de l'archive. Aucun contournement réseau ni extraction de données tierces n'a été effectué. Les PDF ne contiennent aucun fichier embarqué.
+## Provenance de la source locale
 
-Pour lever le blocage, fournir cette archive, le starter TP1 ou son vrai `datasource/data.js`, ou rétablir l'accès du proxy au domaine officiel. Aucun secret n'est nécessaire à inventer ou saisir dans le code.
+| Élément | Provenance |
+| --- | --- |
+| Catalogue, prix en euros et paliers de promotion | Affichés dans la vidéo du TP5, autour de 02:00–03:20 |
+| Variole hors stock | Exemple du TP3. Quantités des autres produits choisies pour la démonstration |
+| Compte client et solde initial de 200 000 €, numéro boutique | Affichés dans la vidéo, autour de 04:49–06:18 |
+| Identifiant interne du compte boutique | Donné dans le préambule du TP5 |
+| Utilisateur `drmad` | Identifiants publics donnés dans le TP4, hash bcrypt généré pour la démo |
+| Deuxième utilisateur `client` | Donnée de démonstration pour vérifier l’isolation des paniers |
+| Commande terminée à 10 500 € et deux débits initiaux | Montants et dates visibles dans la vidéo. Contenu de la commande, heures des débits et UUID de démonstration |
+| Autres champs internes | Identifiants, descriptions et solde initial boutique choisis pour la démonstration |
 
-## Connaissances documentaires, non inventaire vérifié
+Le panier filmé aboutit à 468 500 €, ce que donne la remise de 10 % sur les trois prions de cette commande. Pour les articles à plusieurs paliers, la source applique la meilleure remise atteinte à toute la quantité de la ligne. La vidéo ne tranche pas le cumul entre paliers.
 
-| Domaine | Contrat décrit par les sujets | Vérification sur données réelles |
-|---|---|---|
-| Utilisateurs | collection appelée `shopuser`, login, mot de passe haché, basket, orders | Bloquée : exports, IDs et hashes absents |
-| Catalogue | objets produits avec name, price, promotion et référence d'item | Bloquée : nom d'export, stock, valeurs et promotions absents |
-| Panier | `{items:[{item:<_id produit>,amount:<quantité>}]}` | Schéma documentaire uniquement |
-| Commande | items complets, date, total, status, uuid | Commande initiale drmad non disponible |
-| Banque | `bankaccounts`, `_id`, `number`, clé réelle du solde à relever | Numéros et soldes initiaux inconnus |
-| Transactions | `transactions`, uuid, account, amount, `date:{$date:...}`, destination éventuelle | Écritures réelles absentes |
-
-Références certaines : `account` et `destination` sont des `_id` de compte, jamais `number` ; le compte boutique est `65d721c44399ae9c8321832c` (TP5 p3). TP4 p5 donne `drmad/drmad`, mais son utilisateur et son hash bcrypt restent à vérifier. Ces éléments documentaires ne justifient pas de créer des enregistrements.
-
-## Contrôles à effectuer dès réception
-
-- Relever les exports réels et le schéma de chaque collection sans les renommer arbitrairement.
-- Vérifier l'existence du compte boutique et son numéro public.
-- Vérifier `bcrypt.compareSync` pour l'utilisateur de démonstration ; ne pas substituer un mot de passe clair.
-- Relever les promotions et leur règle exacte, les prix et l'unité monétaire, les stocks et états de vente.
-- Vérifier les références produits/paniers, comptes/transactions, dates imbriquées et commande initiale.
-- Confirmer que les lectures renvoient des clones et que la persistance reste en mémoire, perdue au rechargement.
-
-L'audit est documenté ; les validations dépendant des vraies données restent non exécutées. Aucun `data.js` artificiel ni aucune fixture de remplacement n'est livré. Les composants génériques, le socle et les routes peuvent avancer indépendamment.
+Les parcours se testent avec cette source. L’alignement avec les exports, identifiants et enregistrements exacts de l’archive reste à vérifier lorsqu’elle sera accessible.
